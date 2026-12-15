@@ -8,14 +8,14 @@ pipeline {
                 sh 'ls -la'
             }
         }
-        stage('Build') {
+        stage('SonarQube Analysis') {
             steps {
-                echo 'Building now...'
-            }
-        }
-        stage('Test') {
-            steps {
-                echo 'Testing...'
+                script {
+                    def scannerHome = tool 'sonar-scanner'
+                    withSonarQubeEnv('sonarqube') {
+                        sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=demo-app -Dsonar.sources=. -Dsonar.qualitygate.wait=true"
+                    }
+                }
             }
         }
     }
