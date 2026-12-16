@@ -12,4 +12,5 @@ def check(x):
         return "one"
     return "other"
 
-print(divide(10, 0))
+if __name__ == "__main__":
+    print(divide(10, 0))
