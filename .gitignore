@@ -1,0 +1,6 @@
+venv/
+.scannerwork/
+coverage.xml
+test-results.xml
+__pycache__/
+.pytest_cache/
