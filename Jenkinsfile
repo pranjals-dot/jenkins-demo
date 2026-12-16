@@ -35,7 +35,7 @@ pipeline {
         }
     }
 
-        post {
+    post {
         always {
             withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
                 sh '''
@@ -61,3 +61,4 @@ pipeline {
                      body: '<p>The build passed.</p><p>Details: ${BUILD_URL}</p>${FILE,path="sonar-report.html"}'
         }
     }
+}
