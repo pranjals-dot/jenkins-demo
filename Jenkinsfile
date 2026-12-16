@@ -36,6 +36,15 @@ pipeline {
     }
 
     post {
+        always {
+            withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                sh '''
+                    curl -s -u "$SONAR_TOKEN:" "http://172.16.2.202:9000/api/measures/component?component=demo-app&metricKeys=ncloc,coverage,bugs,vulnerabilities,code_smells,duplicated_lines_density,alert_status" -o sonar-measures.json
+                    curl -s -u "$SONAR_TOKEN:" "http://172.16.2.202:9000/api/issues/search?projects=demo-app&ps=500" -o sonar-issues.json
+                '''
+            }
+            archiveArtifacts artifacts: 'sonar-*.json', fingerprint: true
+        }
         failure {
             emailext to: 'pranjal.s@lirisoft.com',
                      subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
@@ -48,20 +57,3 @@ pipeline {
         }
     }
 }
-    post {
-        always {
-            withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                sh '''
-                    curl -s -u "$SONAR_TOKEN:" "http://172.16.2.202:9000/api/measures/component?component=demo-app&metricKeys=ncloc,coverage,bugs,vulnerabilities,code_smells,duplicated_lines_density,alert_status" -o sonar-measures.json
-                    curl -s -u "$SONAR_TOKEN:" "http://172.16.2.202:9000/api/issues/search?projects=demo-app&ps=500" -o sonar-issues.json
-                '''
-            }
-            archiveArtifacts artifacts: 'sonar-*.json', fingerprint: true
-        }
-        failure {
-            ... (pranjal.s@lirisoft.com)
-        }
-        success {
-            ... (raghav.g@lirisoft.com)
-        }
-    }
