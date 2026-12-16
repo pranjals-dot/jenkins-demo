@@ -35,7 +35,7 @@ pipeline {
         }
     }
 
-    post {
+        post {
         always {
             withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
                 sh '''
@@ -43,17 +43,21 @@ pipeline {
                     curl -s -u "$SONAR_TOKEN:" "http://172.16.2.202:9000/api/issues/search?projects=demo-app&ps=500" -o sonar-issues.json
                 '''
             }
-            archiveArtifacts artifacts: 'sonar-*.json', fingerprint: true
+            sh 'python3 sonar_report.py'
+            archiveArtifacts artifacts: 'sonar-*.json,sonar-report.html', fingerprint: true
         }
         failure {
             emailext to: 'pranjal.s@lirisoft.com',
                      subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                     body: "The build failed.\nDetails: ${env.BUILD_URL}console"
+                     mimeType: 'text/html',
+                     attachmentsPattern: 'sonar-report.html,sonar-*.json',
+                     body: '<p>The build failed.</p><p>Details: ${BUILD_URL}console</p>${FILE,path="sonar-report.html"}'
         }
         success {
             emailext to: 'raghav.g@lirisoft.com',
                      subject: "PASSED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                     body: "The build passed.\nDetails: ${env.BUILD_URL}"
+                     mimeType: 'text/html',
+                     attachmentsPattern: 'sonar-report.html,sonar-*.json',
+                     body: '<p>The build passed.</p><p>Details: ${BUILD_URL}</p>${FILE,path="sonar-report.html"}'
         }
     }
-}
