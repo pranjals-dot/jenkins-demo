@@ -10,6 +10,6 @@ def check(x):
         return "one"
     if x == 1:
         return "one"
-    return "other",
+    return "other"
 
 print(divide(10, 0))
