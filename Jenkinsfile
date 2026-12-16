@@ -37,12 +37,12 @@ pipeline {
 
     post {
         failure {
-            emailext to: 'YOUR-REAL-ADDRESS@gmail.com',
+            emailext to: 'pranjal.s@lirisoft.com',
                      subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                      body: "The build failed.\nDetails: ${env.BUILD_URL}console"
         }
         success {
-            emailext to: 'YOUR-REAL-ADDRESS@gmail.com',
+            emailext to: 'raghav.g@lirisoft.com',
                      subject: "PASSED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                      body: "The build passed.\nDetails: ${env.BUILD_URL}"
         }
