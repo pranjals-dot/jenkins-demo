@@ -4,3 +4,6 @@ coverage.xml
 test-results.xml
 __pycache__/
 .pytest_cache/
+sonar-*.json
+sonar-report.html
+.coverage
