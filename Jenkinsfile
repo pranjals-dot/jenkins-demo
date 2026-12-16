@@ -34,4 +34,17 @@ pipeline {
             }
         }
     }
+
+    post {
+        failure {
+            emailext to: 'YOUR-REAL-ADDRESS@gmail.com',
+                     subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                     body: "The build failed.\nDetails: ${env.BUILD_URL}console"
+        }
+        success {
+            emailext to: 'YOUR-REAL-ADDRESS@gmail.com',
+                     subject: "PASSED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                     body: "The build passed.\nDetails: ${env.BUILD_URL}"
+        }
+    }
 }
