@@ -29,8 +29,16 @@ pipeline {
                     def scannerHome = tool 'sonar-scanner'
                     withSonarQubeEnv('sonarqube') {
                         sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=demo-app -Dsonar.sources=. -Dsonar.exclusions=venv/**,.scannerwork/**,sonar-*.json,sonar-report.html,coverage.xml,test-results.xml -Dsonar.coverage.exclusions=sonar_report.py,test_app.py -Dsonar.python.version=3 -Dsonar.python.coverage.reportPaths=coverage.xml -Dsonar.qualitygate.wait=true"
-                    }      
+                    }
                 }
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build -t demo-app:${BUILD_NUMBER} -t demo-app:latest .
+                    docker run --rm demo-app:latest
+                '''
             }
         }
     }
