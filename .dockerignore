@@ -1,0 +1,10 @@
+venv/
+.scannerwork/
+coverage.xml
+test-results.xml
+sonar-*.json
+sonar-report.html
+.git/
+__pycache__/
+.pytest_cache/
+.coverage
